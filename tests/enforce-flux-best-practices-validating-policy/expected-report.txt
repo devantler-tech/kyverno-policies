@@ -1,0 +1,42 @@
+helmrelease-install-failure-handling apps/disabled-last-failure-remediation pass
+helmrelease-install-failure-handling apps/missing-helmrelease-interval pass
+helmrelease-install-failure-handling apps/missing-helmrelease-timeout pass
+helmrelease-install-failure-handling apps/missing-install-failure-handling fail Flux HelmRelease must configure install remediation retries or use the RetryOnFailure install strategy.
+helmrelease-install-failure-handling apps/missing-upgrade-failure-handling pass
+helmrelease-install-failure-handling apps/noncanonical-negative-install-remediation fail Flux HelmRelease must configure install remediation retries or use the RetryOnFailure install strategy.
+helmrelease-install-failure-handling apps/valid-finite-remediation pass
+helmrelease-install-failure-handling apps/valid-infinite-remediation pass
+helmrelease-install-failure-handling apps/valid-retry-on-failure pass
+helmrelease-install-failure-handling apps/zero-install-remediation fail Flux HelmRelease must configure install remediation retries or use the RetryOnFailure install strategy.
+helmrelease-install-failure-handling apps/zero-upgrade-remediation pass
+helmrelease-reconciliation-settings apps/disabled-last-failure-remediation pass
+helmrelease-reconciliation-settings apps/missing-helmrelease-interval fail Flux HelmRelease must set spec.interval and spec.timeout.
+helmrelease-reconciliation-settings apps/missing-helmrelease-timeout fail Flux HelmRelease must set spec.interval and spec.timeout.
+helmrelease-reconciliation-settings apps/missing-install-failure-handling pass
+helmrelease-reconciliation-settings apps/missing-upgrade-failure-handling pass
+helmrelease-reconciliation-settings apps/noncanonical-negative-install-remediation pass
+helmrelease-reconciliation-settings apps/valid-finite-remediation pass
+helmrelease-reconciliation-settings apps/valid-infinite-remediation pass
+helmrelease-reconciliation-settings apps/valid-retry-on-failure pass
+helmrelease-reconciliation-settings apps/zero-install-remediation pass
+helmrelease-reconciliation-settings apps/zero-upgrade-remediation pass
+helmrelease-upgrade-failure-handling apps/disabled-last-failure-remediation fail Flux HelmRelease must configure upgrade remediation retries with last-failure remediation or use the RetryOnFailure upgrade strategy.
+helmrelease-upgrade-failure-handling apps/missing-helmrelease-interval pass
+helmrelease-upgrade-failure-handling apps/missing-helmrelease-timeout pass
+helmrelease-upgrade-failure-handling apps/missing-install-failure-handling pass
+helmrelease-upgrade-failure-handling apps/missing-upgrade-failure-handling fail Flux HelmRelease must configure upgrade remediation retries with last-failure remediation or use the RetryOnFailure upgrade strategy.
+helmrelease-upgrade-failure-handling apps/noncanonical-negative-install-remediation pass
+helmrelease-upgrade-failure-handling apps/valid-finite-remediation pass
+helmrelease-upgrade-failure-handling apps/valid-infinite-remediation pass
+helmrelease-upgrade-failure-handling apps/valid-retry-on-failure pass
+helmrelease-upgrade-failure-handling apps/zero-install-remediation pass
+helmrelease-upgrade-failure-handling apps/zero-upgrade-remediation fail Flux HelmRelease must configure upgrade remediation retries with last-failure remediation or use the RetryOnFailure upgrade strategy.
+kustomization-recommended-settings apps/false-kustomization-prune fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/false-kustomization-wait fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/missing-kustomization-interval fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/missing-kustomization-retry-interval fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/missing-kustomization-source-kind fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/missing-kustomization-source-name fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/missing-kustomization-timeout fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.
+kustomization-recommended-settings apps/valid-kustomization pass
+kustomization-recommended-settings flux-system/flux-system fail Flux Kustomization must set spec.interval, spec.timeout, spec.retryInterval, spec.prune: true, spec.wait: true, and a spec.sourceRef kind and name.

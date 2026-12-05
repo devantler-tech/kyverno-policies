@@ -35,7 +35,7 @@ env:
   # verified) ships on an agent-authored branch, since dependency-bot branches are
   # hands-off (rationale on #16, incl. why an auto-mergeable path was rejected).
   # renovate: datasource=github-releases depName=kyverno/kyverno extractVersion=^v(?<version>.*)$
-  KYVERNO_CLI_VERSION: "1.19.1"
+  KYVERNO_CLI_VERSION: "1.20.0"
   # Digests are pinned HERE rather than taken from the release's own checksums.txt: a Git
   # tag is mutable, so a checksum fetched alongside the asset it verifies would simply be
   # replaced together with it. They are the IMMUTABLE anchor — the cosign identity check
@@ -43,8 +43,8 @@ env:
   # and re-run the release workflow to mint the same identity for a replacement; only
   # this repo-side digest detects that. Bump these with KYVERNO_CLI_VERSION, from the
   # upstream checksums.txt of the new release.
-  KYVERNO_CLI_SHA256_ARM64: 2cf5febbedaafca5d3c7819925a49f9723bf4c3337a1327b6f72970480af385a
-  KYVERNO_CLI_SHA256_X86_64: d9d7a857755ccd027cba8b2a5146a515c1590d65b38cb37a2170809329e4f393
+  KYVERNO_CLI_SHA256_ARM64: 9f7e537bdf39ff4f1819d978aec791a4dafa1cfd382f75f53baf422702452149
+  KYVERNO_CLI_SHA256_X86_64: 2e31ed3df7fda3252a74c897eb6b7b581e634e0759796b43ce0d2472d7376275
 
 jobs:
   retired-repo-links:
@@ -106,7 +106,7 @@ jobs:
           # workflow at this exact version tag, so an asset swapped without upstream
           # repo write (CDN/asset tampering) cannot carry a valid signature, and the
           # digest above cannot have been minted by anything but that workflow.
-          release_identity="https://github.com/kyverno/kyverno/.github/workflows/release.yaml"
+          release_identity="https://github.com/kyverno/kyverno/.github/workflows/release-publish.yaml"
           cosign verify-blob \
             --bundle "${workdir}/${asset}.sigstore.json" \
             --certificate-identity "${release_identity}@refs/tags/v${KYVERNO_CLI_VERSION}" \
