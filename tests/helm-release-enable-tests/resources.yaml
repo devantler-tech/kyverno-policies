@@ -29,6 +29,17 @@ spec:
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
+  name: opted-in-with-null-test-settings
+  namespace: apps
+  labels:
+    helm.toolkit.fluxcd.io/helm-test: enabled
+spec:
+  interval: 30m
+  test: null
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
   name: already-enabled
   namespace: apps
   labels:

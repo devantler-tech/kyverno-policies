@@ -15,6 +15,7 @@ results:
     resources:
       - apps/opted-in-without-test-settings
       - apps/opted-in-with-existing-test-settings
+      - apps/opted-in-with-null-test-settings
     patchedResources: ../helm-release-enable-tests/patched-resources.yaml
     kind: HelmRelease
     result: pass

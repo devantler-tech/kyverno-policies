@@ -48,6 +48,6 @@ spec:
     - patchType: JSONPatch
       jsonPatch:
         expression: >-
-          object.spec.?test.hasValue()
+          has(object.spec.test) && object.spec.test != null
           ? [JSONPatch{op: "add", path: "/spec/test/enable", value: true}]
           : [JSONPatch{op: "add", path: "/spec/test", value: {"enable": true}}]
