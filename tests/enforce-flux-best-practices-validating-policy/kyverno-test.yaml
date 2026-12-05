@@ -1,15 +1,6 @@
 ---
-# Parity spec for the ValidatingPolicy port of enforce-flux-best-practices.
-#
-# Each pass/fail block below repeats the classic rule's block in
-# ../enforce-flux-best-practices/kyverno-test.yaml, against the same fixture file, with the
-# rule name as the policy name. Sharing the classic fixtures is the parity claim: an input set
-# authored next to the new policies could drift with them and prove nothing.
-#
-# The classic test's `skip` rows (legacy HelmRelease beta objects and a GitRepository) have no
-# equivalent here: the CLI reports a resource a ValidatingPolicy does not match as
-# "Not found", not as a skip. That control lives in scripts/test-policy-catalog.sh instead,
-# after a positive control.
+# Check selected passing and failing resources.
+# The catalog script checks all results against expected-report.txt.
 apiVersion: cli.kyverno.io/v1alpha1
 kind: Test
 metadata:

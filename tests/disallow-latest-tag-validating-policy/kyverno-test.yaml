@@ -1,14 +1,6 @@
 ---
-# Parity spec for the ValidatingPolicy port of disallow-latest-tag.
-#
-# Each results[] block below repeats the classic rule's block in
-# ../disallow-latest-tag/kyverno-test.yaml, against the same fixture file, with the rule
-# name as the policy name. Sharing the classic fixtures is the parity claim: an input set
-# authored next to the new policy could drift with it and prove nothing.
-#
-# The classic test's `skip` rows for the non-Pod Deployment have no equivalent here: the CLI
-# reports a resource a ValidatingPolicy does not match as "Not found", not as a skip. That
-# control lives in scripts/test-policy-catalog.sh instead, after a positive control.
+# Check selected passing and failing resources.
+# The catalog script checks all results against expected-report.txt.
 apiVersion: cli.kyverno.io/v1alpha1
 kind: Test
 metadata:

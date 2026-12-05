@@ -1,0 +1,26 @@
+disallow-latest-tag apps/digest-only-image pass
+disallow-latest-tag apps/latest-and-digest fail The mutable latest tag is not allowed; use a versioned image tag.
+disallow-latest-tag apps/latest-ephemeral-image fail The mutable latest tag is not allowed; use a versioned image tag.
+disallow-latest-tag apps/latest-image fail The mutable latest tag is not allowed; use a versioned image tag.
+disallow-latest-tag apps/latest-init-image fail The mutable latest tag is not allowed; use a versioned image tag.
+disallow-latest-tag apps/registry-port-tagless-image pass
+disallow-latest-tag apps/sha512-digest-only-image pass
+disallow-latest-tag apps/tag-and-digest pass
+disallow-latest-tag apps/tag-and-sha512-digest pass
+disallow-latest-tag apps/tagged-images pass
+disallow-latest-tag apps/tagless-ephemeral-image pass
+disallow-latest-tag apps/tagless-image pass
+disallow-latest-tag apps/tagless-init-image pass
+require-image-tag apps/digest-only-image pass
+require-image-tag apps/latest-and-digest pass
+require-image-tag apps/latest-ephemeral-image pass
+require-image-tag apps/latest-image pass
+require-image-tag apps/latest-init-image pass
+require-image-tag apps/registry-port-tagless-image fail Container images must be pinned by an explicit tag or a digest; a bare name silently resolves to the mutable latest tag.
+require-image-tag apps/sha512-digest-only-image pass
+require-image-tag apps/tag-and-digest pass
+require-image-tag apps/tag-and-sha512-digest pass
+require-image-tag apps/tagged-images pass
+require-image-tag apps/tagless-ephemeral-image fail Container images must be pinned by an explicit tag or a digest; a bare name silently resolves to the mutable latest tag.
+require-image-tag apps/tagless-image fail Container images must be pinned by an explicit tag or a digest; a bare name silently resolves to the mutable latest tag.
+require-image-tag apps/tagless-init-image fail Container images must be pinned by an explicit tag or a digest; a bare name silently resolves to the mutable latest tag.

@@ -86,8 +86,8 @@ admission. Consumer-specific exclusions or rollout choices remain in the consume
 
 `auto-vpa` generates and synchronizes a `VerticalPodAutoscaler` for new and existing workloads that
 Kyverno processes. The catalog ships it as three `GeneratingPolicy` objects, one per workload kind
-(`auto-vpa-deployment`, `auto-vpa-statefulset`, `auto-vpa-daemonset`), because Kyverno 1.19 deprecates
-classic `ClusterPolicy` and plans to remove it in 1.20. Consumers moving from a classic auto-vpa policy
+(`auto-vpa-deployment`, `auto-vpa-statefulset`, `auto-vpa-daemonset`). Kyverno 1.20 no longer
+executes classic `ClusterPolicy`. Consumers moving from a classic auto-vpa policy
 follow [Migrating to the GeneratingPolicy form](#migrating-to-the-generatingpolicy-form).
 
 Each generated VPA has a same-namespace `ownerReferences` entry for its target's actual UID.
@@ -328,14 +328,12 @@ They also prove that legacy HelmRelease beta objects and a nonmatching Flux sour
 
 ## Migrating the validate policies to the ValidatingPolicy form
 
-Kyverno 1.19 deprecates classic `ClusterPolicy` and plans to remove it in 1.20, so the catalog registers
-the `ValidatingPolicy` form of `disallow-latest-tag` and `enforce-flux-best-practices`. The classic files,
-[`disallow-latest-tag.yaml`](policies/best-practices/disallow-latest-tag.yaml) and
-[`enforce-flux-best-practices.yaml`](policies/flux/enforce-flux-best-practices.yaml), stay in the
-repository unregistered as the rollback form and keep their own tests.
+The catalog registers the `ValidatingPolicy` form of `disallow-latest-tag` and
+`enforce-flux-best-practices`. CI runs the fixtures with Kyverno 1.20.
 
 Each classic rule became one `ValidatingPolicy` with the rule's name, match scope, check and message.
-The tests hold every one of them to its classic rule's result on the classic rule's fixtures. One policy
+The tests compare each policy's full report with the checked fixtures. The report expectations match
+the classic rules' results and messages on the same inputs. One policy
 per rule keeps two classic behaviours: a `ValidatingPolicy` reports only its first failing check, so one
 policy with several checks would report one finding where the classic policy reports one per rule, and
 `validationActions` applies to a whole policy, so it could not be `Deny` for one rule and `Audit` for
@@ -343,9 +341,8 @@ another.
 
 What changes for a consumer:
 
-- **Reports.** A policy report result names the former rule as its `policy` and carries no `rule`, as
-  the CLI's reports show (not yet observed in a cluster); for example `policy: require-image-tag`
-  instead of `policy: disallow-latest-tag, rule: require-image-tag`.
+- **Reports.** The CLI names the former rule in the `policy` field. For example, Kyverno 1.20
+  reports `policy: require-image-tag, rule: validation` for the image-tag requirement.
   Update any alert, dashboard or query that filters on the old names.
 - **Exclusions and enforcement.** Classic exclusions and `failureAction` patches do not apply to the new
   kind. Patch each `ValidatingPolicy` instead: `spec.validationActions` for `Deny`, and
@@ -366,23 +363,19 @@ What changes for a consumer:
 3. Check that the new policies report the findings the classic policies reported, then remove the classic
    policies.
 
-**Rollback** is the same steps in reverse: re-reference the classic file in this catalog (or your own
-copy) with your classic patches, then remove the `ValidatingPolicy` objects.
+**Rollback on Kyverno 1.19.** Restore your previously pinned policy with its patches, then remove the
+`ValidatingPolicy` objects. The [classic catalog revision][classic-catalog] contains the policies,
+fixtures, and the Kyverno 1.19 test workflow. A cluster on Kyverno 1.20 needs a supported engine
+downgrade before it can enforce a classic policy again.
 
 ## Migrating the mutate policies to the MutatingPolicy form
 
-For the same reason, the catalog registers the `MutatingPolicy` form of `add-recommended-labels`,
+The catalog registers the `MutatingPolicy` form of `add-recommended-labels`,
 `helm-release-enable-tests`, `helm-release-install-crds` and `helm-release-remediation-retries`. Each
-keeps its classic policy's name. The classic files stay in the repository unregistered as the rollback
-form and keep their own tests:
-[`add-recommended-labels.yaml`](policies/best-practices/add-recommended-labels.yaml),
-[`helm-release-enable-tests.yaml`](policies/flux/helm-release-enable-tests.yaml),
-[`helm-release-install-crds.yaml`](policies/flux/helm-release-install-crds.yaml) and
-[`helm-release-remediation-retries.yaml`](policies/flux/helm-release-remediation-retries.yaml).
+keeps its classic policy's name.
 
-The tests run every classic fixture through both forms and require the same result for each resource,
-including the ones a policy must leave alone. Like the classic policies, the new ones act only on create
-and update admission requests: background evaluation is off and existing resources are not mutated.
+The tests check the expected final contents for each fixture, including the resources a policy must
+leave unchanged. The policies act only on create and update admission requests.
 
 What changes for a consumer:
 
@@ -401,8 +394,10 @@ What changes for a consumer:
    each only fills in what is missing or sets a value the other already set.
 3. Remove the classic policies.
 
-**Rollback** is the same steps in reverse: re-reference the classic file in this catalog (or your own
-copy) with your classic patches, then remove the `MutatingPolicy` objects.
+**Rollback on Kyverno 1.19.** Restore your previously pinned policy with its patches, then remove the
+`MutatingPolicy` objects. The [classic catalog revision][classic-catalog] is available for rollback.
+
+[classic-catalog]: https://github.com/devantler-tech/kyverno-policies/tree/ea9e7a86ce7570a03a1e0a0b16cba8a4fa669f84
 
 ## Helm test opt-in behavior
 
