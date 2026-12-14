@@ -3,6 +3,7 @@ name: CI
 
 on:
   pull_request:
+  merge_group:
   push:
     branches:
       - main
@@ -47,13 +48,19 @@ env:
   KYVERNO_CLI_SHA256_X86_64: 2e31ed3df7fda3252a74c897eb6b7b581e634e0759796b43ce0d2472d7376275
 
 jobs:
+  megalinter:
+    name: MegaLinter
+    permissions:
+      contents: read
+    uses: devantler-tech/.github/.github/workflows/validate-megalinter.yaml@5c74ff69fd8b935ef3bfcca762ad28cab3213231 # v26.12.1
+
   retired-repo-links:
     permissions:
       contents: read
     uses: devantler-tech/.github/.github/workflows/validate-retired-repo-links.yaml@b243f5905a88d0ba9abb5f0c37ee3d880926f6aa # v23.16.0
 
   required:
-    needs: [retired-repo-links]
+    needs: [retired-repo-links, megalinter]
     if: ${{ always() }}
     name: CI - Required Checks
     runs-on: macos-15
@@ -64,8 +71,13 @@ jobs:
           RESULT: ${{ needs.retired-repo-links.result }}
         run: test "$RESULT" = success
 
+      - name: Require a clean MegaLinter scan
+        env:
+          RESULT: ${{ needs.megalinter.result }}
+        run: test "$RESULT" = success
+
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
 
@@ -106,7 +118,8 @@ jobs:
           # workflow at this exact version tag, so an asset swapped without upstream
           # repo write (CDN/asset tampering) cannot carry a valid signature, and the
           # digest above cannot have been minted by anything but that workflow.
-          release_identity="https://github.com/kyverno/kyverno/.github/workflows/release-publish.yaml"
+          upstream_repository="https://github.com/kyverno/kyverno"
+          release_identity="${upstream_repository}/.github/workflows/release-publish.yaml"
           cosign verify-blob \
             --bundle "${workdir}/${asset}.sigstore.json" \
             --certificate-identity "${release_identity}@refs/tags/v${KYVERNO_CLI_VERSION}" \

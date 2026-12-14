@@ -60,7 +60,7 @@ spec:
     # An invalid or absent UID must fail evaluation, never produce a name-only owner.
     # Indexing the filtered singleton refuses empty and non-string identities too.
     - name: workloadUID
-      expression: '[object.metadata.uid].filter(uid, type(uid) == string && size(uid) > 0)[0]'
+      expression: "[object.metadata.uid].filter(uid, type(uid) == string && size(uid) > 0)[0]"
     - name: vpaName
       expression: >-
         size(variables.workload) + size("-deployment") <= 253
@@ -152,7 +152,7 @@ spec:
     # An invalid or absent UID must fail evaluation, never produce a name-only owner.
     # Indexing the filtered singleton refuses empty and non-string identities too.
     - name: workloadUID
-      expression: '[object.metadata.uid].filter(uid, type(uid) == string && size(uid) > 0)[0]'
+      expression: "[object.metadata.uid].filter(uid, type(uid) == string && size(uid) > 0)[0]"
     - name: vpaName
       expression: >-
         size(variables.workload) + size("-statefulset") <= 253
@@ -241,7 +241,7 @@ spec:
     # An invalid or absent UID must fail evaluation, never produce a name-only owner.
     # Indexing the filtered singleton refuses empty and non-string identities too.
     - name: workloadUID
-      expression: '[object.metadata.uid].filter(uid, type(uid) == string && size(uid) > 0)[0]'
+      expression: "[object.metadata.uid].filter(uid, type(uid) == string && size(uid) > 0)[0]"
     - name: vpaName
       expression: >-
         size(variables.workload) + size("-daemonset") <= 253
