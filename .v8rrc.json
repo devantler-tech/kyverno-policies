@@ -5,8 +5,7 @@
         "name": "GeneratingPolicy",
         "fileMatch": [
           "**/policies/best-practices/add-default-limitrange.yaml",
-          "**/policies/best-practices/add-ns-quota.yaml",
-          "**/policies/best-practices/auto-vpa-generating-policy.yaml"
+          "**/policies/best-practices/add-ns-quota.yaml"
         ],
         "description": "Kyverno GeneratingPolicy v1 resource schema",
         "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/generatingpolicy_v1.json"
@@ -38,6 +37,14 @@
         ],
         "description": "Kyverno ValidatingPolicy v1 resource schema",
         "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/validatingpolicy_v1.json"
+      },
+      {
+        "name": "Auto VPA GeneratingPolicy list",
+        "fileMatch": [
+          "**/policies/best-practices/auto-vpa-generating-policy.yaml"
+        ],
+        "description": "Kubernetes list of three v1 GeneratingPolicies",
+        "location": "./schemas/auto-vpa-generating-policy-list.schema.json"
       }
     ]
   }
