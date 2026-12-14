@@ -1,0 +1,44 @@
+{
+  "customCatalog": {
+    "schemas": [
+      {
+        "name": "GeneratingPolicy",
+        "fileMatch": [
+          "**/policies/best-practices/add-default-limitrange.yaml",
+          "**/policies/best-practices/add-ns-quota.yaml",
+          "**/policies/best-practices/auto-vpa-generating-policy.yaml"
+        ],
+        "description": "Kyverno GeneratingPolicy v1 resource schema",
+        "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/generatingpolicy_v1.json"
+      },
+      {
+        "name": "MutatingPolicy",
+        "fileMatch": [
+          "**/policies/best-practices/add-recommended-labels-mutating-policy.yaml",
+          "**/policies/best-practices/add-resource-defaults.yaml",
+          "**/policies/best-practices/disable-default-sa-automount.yaml",
+          "**/policies/best-practices/insert-pod-antiaffinity.yaml",
+          "**/policies/best-practices/spread-pods.yaml",
+          "**/policies/flux/helm-release-enable-tests-mutating-policy.yaml",
+          "**/policies/flux/helm-release-install-crds-mutating-policy.yaml",
+          "**/policies/flux/helm-release-remediation-retries-mutating-policy.yaml"
+        ],
+        "description": "Kyverno MutatingPolicy v1 resource schema",
+        "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/mutatingpolicy_v1.json"
+      },
+      {
+        "name": "ValidatingPolicy",
+        "fileMatch": [
+          "**/policies/best-practices/disallow-latest-tag-validating-policy.yaml",
+          "**/policies/best-practices/validate-pdb-drain-safe.yaml",
+          "**/policies/flux/enforce-flux-best-practices-validating-policy.yaml",
+          "**/policies/security/audit-privileged-rbac.yaml",
+          "**/policies/security/validate-host-restrictions.yaml",
+          "**/policies/security/validate-pod-security.yaml"
+        ],
+        "description": "Kyverno ValidatingPolicy v1 resource schema",
+        "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/validatingpolicy_v1.json"
+      }
+    ]
+  }
+}
