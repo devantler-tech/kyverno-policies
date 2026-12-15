@@ -2,5 +2,6 @@
 FLAVOR_SUGGESTIONS: false
 BASH_SHFMT_ARGUMENTS: [-i, "2", -ci]
 # Verify the signing issuer through its published OpenID discovery document.
+# Keep the regex source distinct from a link in this file, which Lychee scans as well.
 SPELL_LYCHEE_ARGUMENTS: >-
-  --remap '^https://token\.actions\.githubusercontent\.com/?$ https://token.actions.githubusercontent.com/.well-known/openid-configuration'
+  --remap '^https[:]/[/]token[.]actions[.]githubusercontent[.]com/?$ https://token.actions.githubusercontent.com/.well-known/openid-configuration'
