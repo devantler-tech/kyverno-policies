@@ -65,7 +65,7 @@ jobs:
         run: test "$RESULT" = success
 
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
 
@@ -106,7 +106,8 @@ jobs:
           # workflow at this exact version tag, so an asset swapped without upstream
           # repo write (CDN/asset tampering) cannot carry a valid signature, and the
           # digest above cannot have been minted by anything but that workflow.
-          release_identity="https://github.com/kyverno/kyverno/.github/workflows/release-publish.yaml"
+          upstream_repository="https://github.com/kyverno/kyverno"
+          release_identity="${upstream_repository}/.github/workflows/release-publish.yaml"
           cosign verify-blob \
             --bundle "${workdir}/${asset}.sigstore.json" \
             --certificate-identity "${release_identity}@refs/tags/v${KYVERNO_CLI_VERSION}" \
