@@ -418,7 +418,8 @@ for invalid_uid in missing empty nonstring; do
   invalid_rc=0
   kyverno apply "${ported_vpa_policy}" --resource "${invalid_input}" \
     --output-dir "${invalid_output}" --remove-color >/dev/null 2>&1 || invalid_rc=$?
-  if [[ "${invalid_rc}" -eq 0 ]] || find "${invalid_output}" -type f -print -quit | grep -q .; then
+  invalid_generated_file="$(find "${invalid_output}" -type f -print -quit)"
+  if [[ "${invalid_rc}" -eq 0 || -n "${invalid_generated_file}" ]]; then
     echo "FAIL: auto-vpa must refuse ${invalid_uid} workload UIDs without generating an owner" >&2
     exit 1
   fi
@@ -449,7 +450,8 @@ kyverno apply "${ported_vpa_policy}" \
   --output-dir "${ported_negative_dir}" \
   --remove-color >/dev/null
 
-if find "${ported_negative_dir}" -type f -print -quit | grep -q .; then
+unmatched_generated_file="$(find "${ported_negative_dir}" -type f -print -quit)"
+if [[ -n "${unmatched_generated_file}" ]]; then
   echo "FAIL: ported auto-vpa generated a resource for an unmatched Job" >&2
   exit 1
 fi
