@@ -1,2 +1,0 @@
-# The issuer is a signing identity. Its discovery document is under /.well-known/.
-^https://token\.actions\.githubusercontent\.com/?$
