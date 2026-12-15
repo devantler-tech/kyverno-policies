@@ -28,19 +28,12 @@
                 "const": "GeneratingPolicy"
               }
             },
-            "required": [
-              "apiVersion",
-              "kind"
-            ]
+            "required": ["apiVersion", "kind"]
           }
         ]
       }
     }
   },
-  "required": [
-    "apiVersion",
-    "kind",
-    "items"
-  ],
+  "required": ["apiVersion", "kind", "items"],
   "additionalProperties": false
 }
