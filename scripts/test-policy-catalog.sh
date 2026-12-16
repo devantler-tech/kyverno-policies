@@ -335,8 +335,8 @@ fi
 # generateExisting only covers pre-existing workloads from Kyverno 1.19.0 (kyverno/kyverno#15722),
 # so every ported policy must declare that floor; CI then holds the pinned CLI at or above it.
 ported_vpa_floor_count="$(
-  yq --no-doc '[select(.metadata.annotations."policies.kyverno.io/minversion" == "1.19.0")] | length' \
-    "${ported_vpa_policy}" | awk '{s+=$1} END {print s}'
+  yq '[.items[] | select(.metadata.annotations."policies.kyverno.io/minversion" == "1.19.0")] | length' \
+    "${ported_vpa_policy}"
 )"
 
 if [[ "${ported_vpa_floor_count}" -ne 3 ]]; then
@@ -344,7 +344,7 @@ if [[ "${ported_vpa_floor_count}" -ne 3 ]]; then
   exit 1
 fi
 
-ported_vpa_policy_count="$(yq --no-doc '.metadata.name' "${ported_vpa_policy}" | wc -l | tr -d ' ')"
+ported_vpa_policy_count="$(yq '.items | length' "${ported_vpa_policy}")"
 
 if [[ "${ported_vpa_policy_count}" -ne 3 ]]; then
   echo "FAIL: ported auto-vpa must define one GeneratingPolicy per workload kind" >&2
@@ -355,8 +355,8 @@ fi
 # GeneratingPolicy CRD at the catalog's 1.18 floor (still served there, but scheduled to
 # disappear), so only policies.kyverno.io/v1 keeps the catalog forward-compatible.
 ported_vpa_v1_count="$(
-  yq --no-doc '[select(.apiVersion == "policies.kyverno.io/v1")] | length' \
-    "${ported_vpa_policy}" | awk '{s+=$1} END {print s}'
+  yq '[.items[] | select(.apiVersion == "policies.kyverno.io/v1" and .kind == "GeneratingPolicy")] | length' \
+    "${ported_vpa_policy}"
 )"
 
 if [[ "${ported_vpa_v1_count}" -ne 3 ]]; then
@@ -368,8 +368,9 @@ fi
 # live under spec.evaluation and DEFAULT TO FALSE, so a port that omits them silently
 # drops behavior the classic policy guarantees.
 ported_vpa_synchronized_count="$(
-  yq --no-doc '[select(.spec.evaluation.synchronize.enabled == true and .spec.evaluation.generateExisting.enabled == true)] | length' \
-    "${ported_vpa_policy}" | awk '{s+=$1} END {print s}'
+  yq '[.items[] |
+    select(.spec.evaluation.synchronize.enabled == true and .spec.evaluation.generateExisting.enabled == true)] | length' \
+    "${ported_vpa_policy}"
 )"
 
 if [[ "${ported_vpa_synchronized_count}" -ne 3 ]]; then

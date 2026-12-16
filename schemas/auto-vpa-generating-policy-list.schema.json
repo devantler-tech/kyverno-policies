@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Auto VPA GeneratingPolicy list",
+  "type": "object",
+  "properties": {
+    "apiVersion": {
+      "const": "v1"
+    },
+    "kind": {
+      "const": "List"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/generatingpolicy_v1.json"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "apiVersion": {
+                "const": "policies.kyverno.io/v1"
+              },
+              "kind": {
+                "const": "GeneratingPolicy"
+              }
+            },
+            "required": ["apiVersion", "kind"]
+          }
+        ]
+      }
+    }
+  },
+  "required": ["apiVersion", "kind", "items"],
+  "additionalProperties": false
+}
