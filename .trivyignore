@@ -1,0 +1,7 @@
+# Kyverno policies are cluster-scoped admission objects, not workloads in a namespace.
+# KSV-0039 asks for a LimitRange and KSV-0040 for a ResourceQuota in the namespace a manifest
+# deploys into. Neither applies to a policy definition, so Trivy reports both on every policy
+# file without finding a problem in it. Fixture workloads are outside Trivy's scope here; see
+# REPOSITORY_TRIVY_ARGUMENTS in .mega-linter.yml.
+KSV-0039
+KSV-0040
