@@ -5,3 +5,8 @@ BASH_SHFMT_ARGUMENTS: [-i, "2", -ci]
 # Keep the regex source distinct from a link in this file, which Lychee scans as well.
 SPELL_LYCHEE_ARGUMENTS: >-
   --remap '^https[:]/[/]token[.]actions[.]githubusercontent[.]com/?$ https://token.actions.githubusercontent.com/.well-known/openid-configuration'
+# Files under tests/ are behaviour-test fixtures: workloads that break a policy on purpose, so the
+# tests can show the policy denies or rewrites them. The two misconfiguration scanners judge what the
+# catalog ships, so they skip those fixtures. Every other linter still checks them.
+REPOSITORY_CHECKOV_ARGUMENTS: [--skip-path, "(^|/)tests(/|$)"]
+REPOSITORY_TRIVY_ARGUMENTS: [--skip-dirs, tests]
