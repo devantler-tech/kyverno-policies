@@ -141,10 +141,22 @@ jobs:
             exit 1
           fi
 
-          # --no-doc matters: without it yq emits a `---` separator per file, and the
-          # values read back include separators rather than versions.
-          declared="$(yq -r --no-doc '.metadata.annotations."policies.kyverno.io/minversion"' \
-            policies/*/*.yaml)"
+          # A Kubernetes List wraps policies whose version floors still apply individually.
+          declared="$(yq -o=json -I=0 '.' policies/*/*.yaml | jq -sr '
+            [
+              .[]
+              | if .kind == "List" then
+                  if .apiVersion != "v1" or (.items | type != "array" or length == 0) then
+                    error("expected a v1 policy List with at least one item")
+                  else
+                    .items[]
+                  end
+              else
+                .
+              end
+              | .metadata.annotations["policies.kyverno.io/minversion"]
+            ] | .[]
+          ')"
 
           if [[ -z "${declared}" ]]; then
             echo "::error::no policy declares a policies.kyverno.io/minversion annotation" >&2
