@@ -59,23 +59,11 @@ jobs:
       contents: read
     uses: devantler-tech/.github/.github/workflows/validate-retired-repo-links.yaml@b243f5905a88d0ba9abb5f0c37ee3d880926f6aa # v23.16.0
 
-  required:
-    needs: [retired-repo-links, megalinter]
-    if: ${{ always() }}
-    name: CI - Required Checks
+  verify-policies:
+    name: Verify policy catalog and workflow
     runs-on: macos-15
     timeout-minutes: 15
     steps:
-      - name: Require documentation guard
-        env:
-          RESULT: ${{ needs.retired-repo-links.result }}
-        run: test "$RESULT" = success
-
-      - name: Require a clean MegaLinter scan
-        env:
-          RESULT: ${{ needs.megalinter.result }}
-        run: test "$RESULT" = success
-
       - name: Checkout repository
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
@@ -202,3 +190,26 @@ jobs:
           actionlint .github/workflows/ci.yaml
           zizmor .github/workflows/ci.yaml
           git diff --check
+
+  required:
+    needs: [retired-repo-links, megalinter, verify-policies]
+    if: ${{ always() }}
+    name: CI - Required Checks
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require documentation guard
+        env:
+          RESULT: ${{ needs.retired-repo-links.result }}
+        run: test "$RESULT" = success
+
+      - name: Require a clean MegaLinter scan
+        env:
+          RESULT: ${{ needs.megalinter.result }}
+        run: test "$RESULT" = success
+
+      - name: Require policy catalog and workflow verification
+        env:
+          RESULT: ${{ needs.verify-policies.result }}
+        run: test "$RESULT" = success
