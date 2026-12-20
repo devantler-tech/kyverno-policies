@@ -3084,11 +3084,11 @@ spec:
         seccompProfile:
           type: Unconfined
 ---
-# The same Pod in the exempt namespace kubevirt: no check applies.
+# The retired kubevirt namespace is subject to Pod Security validation.
 apiVersion: v1
 kind: Pod
 metadata:
-  name: exempt-kubevirt
+  name: former-kubevirt-namespace
   namespace: kubevirt
 spec:
   containers:
@@ -3099,11 +3099,11 @@ spec:
         seccompProfile:
           type: Unconfined
 ---
-# The same Pod in the exempt namespace cdi: no check applies.
+# The retired cdi namespace is subject to Pod Security validation.
 apiVersion: v1
 kind: Pod
 metadata:
-  name: exempt-cdi
+  name: former-cdi-namespace
   namespace: cdi
 spec:
   containers:
@@ -3144,11 +3144,11 @@ spec:
         seccompProfile:
           type: Unconfined
 ---
-# The same Pod in the exempt namespace chaos-mesh: no check applies.
+# The retired chaos-mesh namespace is subject to Pod Security validation.
 apiVersion: v1
 kind: Pod
 metadata:
-  name: exempt-chaos-mesh
+  name: former-chaos-mesh-namespace
   namespace: chaos-mesh
 spec:
   containers:

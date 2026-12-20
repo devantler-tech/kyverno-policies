@@ -1,8 +1,7 @@
 ---
-# Consumer parity for validate-pod-security (#46): the platform's own test, unchanged in every
-# expected result, run against the catalog policy plus the platform's namespace exclusions
-# expressed as a consumer PolicyException (consumer-exception.yaml). It pins one result per
-# resource, `fail` when any of the policy's three checks denies it.
+# Consumer parity for validate-pod-security (#46): Platform's test cases run against the catalog
+# policy with example infrastructure exclusions from consumer-exception.yaml. It pins one result
+# per resource, `fail` when any of the policy's three checks denies it.
 #
 # The container matrix applies each securityContext change to the first and a later regular, init
 # and ephemeral container, so a rewrite that checks only one position or one collection fails
@@ -135,6 +134,9 @@ results:
       - pod-seccomp-unconfined
       - insecure
       - lookalike-namespace
+      - former-kubevirt-namespace
+      - former-cdi-namespace
+      - former-chaos-mesh-namespace
   - policy: validate-pod-security
     kind: Pod
     result: skip
@@ -146,11 +148,8 @@ results:
       - exempt-longhorn-system
       - exempt-local-path-storage
       - exempt-kubescape
-      - exempt-kubevirt
-      - exempt-cdi
       - exempt-observability
       - exempt-velero
-      - exempt-chaos-mesh
   - policy: validate-pod-security
     kind: Deployment
     result: pass
