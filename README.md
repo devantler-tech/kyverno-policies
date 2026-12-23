@@ -25,8 +25,8 @@ to a cluster. Consumers pin an immutable revision and choose policies in their o
 To improve the library, start with [CONTRIBUTING.md](CONTRIBUTING.md). The catalog and behavior
 reference below explain what each policy does and what a consumer must supply.
 
-All rights reserved: you can read this repository, but it is not open source. See the
-[copyright notice](LICENSE.md), which also covers third-party material.
+This library is licensed under [Apache-2.0](LICENSE). Some policies are modified versions of the
+[Kyverno sample policies](https://github.com/kyverno/policies), which use the same license.
 
 ## Catalog
 

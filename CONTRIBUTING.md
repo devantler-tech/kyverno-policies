@@ -1,7 +1,6 @@
 # Contributing to the Kyverno policy library
 
-This repository is public to read, but all rights are reserved: see the
-[copyright notice](LICENSE.md). This contribution guide does not grant reuse or redistribution rights.
+This library is licensed under [Apache-2.0](LICENSE), and contributions are accepted under the same license.
 
 Help clarify a policy's behavior, add a focused fixture or improve a reusable policy. Discuss
 substantial work in an [issue](https://github.com/devantler-tech/kyverno-policies/issues) first.
