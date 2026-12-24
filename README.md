@@ -208,7 +208,8 @@ the same checks, messages, match scope and failure actions (`Deny` for the first
 PDB check). `validate-pod-security` is stricter than the platform's copy in two ways: it denies a
 capability added back after dropping `ALL` (the restricted profile allows only `NET_BIND_SERVICE`),
 and it also matches the `pods/ephemeralcontainers` subresource, through which a debug container is
-added to a running Pod.
+added to a running Pod. `validate-pdb-drain-safe` also flags a `maxUnavailable` of zero, which the
+platform's copy passed.
 
 What moved out is everything specific to one platform: its infrastructure namespaces, its reviewed
 controller roles and the operator-owned PDBs it accepts. The catalog copies exclude only what

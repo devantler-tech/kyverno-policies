@@ -90,3 +90,14 @@ spec:
   selector:
     matchLabels:
       app: full-percent
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: null-budget
+  namespace: apps
+spec:
+  maxUnavailable: null
+  selector:
+    matchLabels:
+      app: null-budget

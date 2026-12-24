@@ -1,8 +1,8 @@
 ---
 # Audits PodDisruptionBudgets that set spec.minAvailable or allow zero evictions, steering workloads
-# to the drain-safe pattern: spec.maxUnavailable of at least 1. Graduated from devantler-tech/platform's validate-pdb-drain-safe
-# (#46) with the same check, message and Audit action; the platform's operator exclusions moved
-# out to the consumer.
+# to the drain-safe pattern: spec.maxUnavailable of at least 1. The minAvailable check graduated from
+# devantler-tech/platform's validate-pdb-drain-safe (#46) with the same message and Audit action; the
+# platform's operator exclusions moved out to the consumer. The zero check is new here (#69).
 #
 # A minAvailable PDB over a workload running fewer ready replicas than minAvailable permits zero
 # voluntary evictions, which makes every node hosting one of its pods undrainable: node recycles,
@@ -56,7 +56,7 @@ spec:
         maxUnavailable: 1) so node drains are never deadlocked at low replica
         counts."
     - expression: >-
-        !has(object.spec.maxUnavailable) ||
+        !has(object.spec.maxUnavailable) || object.spec.maxUnavailable == null ||
         !string(object.spec.maxUnavailable).matches('^0+%?$')
       messageExpression: >-
         "PodDisruptionBudget '" + object.metadata.name + "' sets

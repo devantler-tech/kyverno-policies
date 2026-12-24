@@ -17,6 +17,7 @@ results:
       - apps/max-unavailable
       - apps/max-unavailable-percent
       - apps/full-percent
+      - apps/null-budget
     result: pass
   - policy: validate-pdb-drain-safe
     isValidatingPolicy: true
