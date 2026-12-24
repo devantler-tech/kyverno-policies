@@ -4,6 +4,9 @@
   "dependencyDashboard": false,
   "assigneesFromCodeOwners": true,
   "minimumReleaseAge": "7 days",
+  "github-actions": {
+    "enabled": false
+  },
   "customManagers": [
     {
       "customType": "regex",
