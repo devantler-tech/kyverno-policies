@@ -22,6 +22,48 @@ Success is exit 0 and the catalog's policy resources printed as YAML. This check
 build, not behavior fixtures, CRD admission or a live rollout. Do not apply the floating catalog
 to a cluster. Consumers pin an immutable revision and choose policies in their own validated change.
 
+## Use one policy
+
+You do not need the whole catalog. Pin a commit, so that a later change here cannot surprise you.
+
+**Check your manifests without a cluster.** You need the
+[Kyverno CLI](https://kyverno.io/docs/subprojects/kyverno-cli/). Replace `pod.yaml` with your own file:
+
+```sh
+rev=6dadc4824a80322f29bdef4d0e405181d8ee7d87
+curl -fsSLO "https://raw.githubusercontent.com/devantler-tech/kyverno-policies/$rev/policies/best-practices/disallow-latest-tag-validating-policy.yaml"
+kyverno apply disallow-latest-tag-validating-policy.yaml --resource pod.yaml
+```
+
+A Pod that runs `nginx:latest` fails with `The mutable latest tag is not allowed; use a versioned image
+tag.` and exit code 1, so the same command works as a check in CI.
+
+**Add it to a cluster.** The cluster needs Kyverno 1.19 or later. Reference the pinned file from your own
+`kustomization.yaml`:
+
+```yaml
+resources:
+  - https://raw.githubusercontent.com/devantler-tech/kyverno-policies/6dadc4824a80322f29bdef4d0e405181d8ee7d87/policies/best-practices/disallow-latest-tag-validating-policy.yaml
+```
+
+This policy starts in `Audit` mode: it reports and refuses nothing. When the reports are clean, add this
+patch to refuse new violations:
+
+```yaml
+patches:
+  - target:
+      kind: ValidatingPolicy
+    patch: |-
+      - op: replace
+        path: /spec/validationActions
+        value: [Deny]
+```
+
+Not every policy starts in `Audit` mode, and some need more than Kyverno. Read its row in the
+[catalog](#catalog) first.
+
+## Contributing and license
+
 To improve the library, start with [CONTRIBUTING.md](CONTRIBUTING.md). The catalog and behavior
 reference below explain what each policy does and what a consumer must supply.
 
