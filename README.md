@@ -27,7 +27,7 @@ to a cluster. Consumers pin an immutable revision and choose policies in their o
 You do not need the whole catalog. Pin a commit, so that a later change here cannot surprise you.
 
 **Check your manifests without a cluster.** You need the
-[Kyverno CLI](https://kyverno.io/docs/subprojects/kyverno-cli/). Replace `pod.yaml` with your own file:
+[Kyverno CLI](https://kyverno.io/docs/subprojects/kyverno-cli/) and a file with a Pod, here `pod.yaml`:
 
 ```sh
 rev=6dadc4824a80322f29bdef4d0e405181d8ee7d87
@@ -36,7 +36,11 @@ kyverno apply disallow-latest-tag-validating-policy.yaml --resource pod.yaml
 ```
 
 A Pod that runs `nginx:latest` fails with `The mutable latest tag is not allowed; use a versioned image
-tag.` and exit code 1, so the same command works as a check in CI.
+tag.` and exit code 1.
+
+This policy checks Pods only. A Deployment is not checked: the result is `pass: 0, fail: 0` with exit
+code 0, which does not mean that its images are fine. Look at the counts, not only the exit code. In a
+cluster, Kyverno checks the Pods that a Deployment creates.
 
 **Add it to a cluster.** The cluster needs Kyverno 1.19 or later. Reference the pinned file from your own
 `kustomization.yaml`:
@@ -47,7 +51,8 @@ resources:
 ```
 
 This policy starts in `Audit` mode: it reports and refuses nothing. When the reports are clean, add this
-patch to refuse new violations:
+patch to refuse new violations. It changes every `ValidatingPolicy` in the same `kustomization.yaml`, so
+keep policies that must stay in `Audit` mode in another one:
 
 ```yaml
 patches:
