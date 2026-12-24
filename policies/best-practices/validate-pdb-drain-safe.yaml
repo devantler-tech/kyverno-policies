@@ -1,13 +1,15 @@
 ---
-# Audits PodDisruptionBudgets that set spec.minAvailable, steering workloads to the drain-safe
-# pattern spec.maxUnavailable. Graduated from devantler-tech/platform's validate-pdb-drain-safe
-# (#46) with the same check, message and Audit action; the platform's operator exclusions moved
-# out to the consumer.
+# Audits PodDisruptionBudgets that set spec.minAvailable or allow zero evictions, steering workloads
+# to the drain-safe pattern: spec.maxUnavailable of at least 1. The minAvailable check graduated from
+# devantler-tech/platform's validate-pdb-drain-safe (#46) with the same message and Audit action; the
+# platform's operator exclusions moved out to the consumer. The zero check is new here (#69).
 #
 # A minAvailable PDB over a workload running fewer ready replicas than minAvailable permits zero
 # voluntary evictions, which makes every node hosting one of its pods undrainable: node recycles,
-# OS upgrades and autoscaler scale-down deadlock. maxUnavailable never deadlocks a drain because
-# the disruption controller evaluates it against the live replica count.
+# OS upgrades and autoscaler scale-down deadlock. A maxUnavailable above zero does not have that
+# problem, because the disruption controller evaluates it against the live replica count and rounds a
+# percentage up. A maxUnavailable of 0 or "0%" permits no eviction at any replica count, so it blocks
+# every drain (#69).
 #
 # Audit, not Deny: refusing minAvailable PDBs at admission would wedge reconciliation for any chart
 # or operator that ships one. The finding lands in a policy report for a human to assess.
@@ -29,10 +31,11 @@ metadata:
     policies.kyverno.io/subject: PodDisruptionBudget
     policies.kyverno.io/minversion: 1.19.0
     policies.kyverno.io/description: >-
-      Flags PodDisruptionBudgets that set spec.minAvailable. Use
-      spec.maxUnavailable instead, which keeps nodes drainable at any replica
-      count; a minAvailable PDB over a low-replica workload can make its node
-      undrainable.
+      Flags PodDisruptionBudgets that set spec.minAvailable, or that set
+      spec.maxUnavailable to zero. Use a spec.maxUnavailable of at least 1,
+      which keeps nodes drainable at any replica count; a minAvailable PDB over
+      a low-replica workload can make its node undrainable, and a zero
+      maxUnavailable always does.
 spec:
   validationActions:
     - Audit
@@ -52,3 +55,11 @@ spec:
         spec.minAvailable. Use spec.maxUnavailable instead (e.g.
         maxUnavailable: 1) so node drains are never deadlocked at low replica
         counts."
+    - expression: >-
+        !has(object.spec.maxUnavailable) || object.spec.maxUnavailable == null ||
+        !string(object.spec.maxUnavailable).matches('^0+%?$')
+      messageExpression: >-
+        "PodDisruptionBudget '" + object.metadata.name + "' sets
+        spec.maxUnavailable to " + string(object.spec.maxUnavailable) + ",
+        which allows no evictions, so no node that runs one of its pods can be
+        drained. Set it to at least 1."

@@ -15,11 +15,17 @@ results:
     kind: PodDisruptionBudget
     resources:
       - apps/max-unavailable
+      - apps/max-unavailable-percent
+      - apps/full-percent
+      - apps/null-budget
     result: pass
   - policy: validate-pdb-drain-safe
     isValidatingPolicy: true
     kind: PodDisruptionBudget
     resources:
+      - apps/zero-budget
+      - apps/zero-budget-percent
+      - apps/zero-budget-padded-percent
       - apps/operator-labelled
       - cert-manager/cert-manager
     result: fail

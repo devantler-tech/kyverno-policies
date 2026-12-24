@@ -35,3 +35,69 @@ spec:
   selector:
     matchLabels:
       app: cert-manager
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: max-unavailable-percent
+  namespace: apps
+spec:
+  maxUnavailable: "10%"
+  selector:
+    matchLabels:
+      app: max-unavailable-percent
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: zero-budget
+  namespace: apps
+spec:
+  maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: zero-budget
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: zero-budget-percent
+  namespace: apps
+spec:
+  maxUnavailable: "0%"
+  selector:
+    matchLabels:
+      app: zero-budget-percent
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: zero-budget-padded-percent
+  namespace: apps
+spec:
+  maxUnavailable: "00%"
+  selector:
+    matchLabels:
+      app: zero-budget-padded-percent
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: full-percent
+  namespace: apps
+spec:
+  maxUnavailable: "100%"
+  selector:
+    matchLabels:
+      app: full-percent
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: null-budget
+  namespace: apps
+spec:
+  maxUnavailable: null
+  selector:
+    matchLabels:
+      app: null-budget

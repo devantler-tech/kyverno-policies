@@ -47,7 +47,7 @@ This library is licensed under [Apache-2.0](LICENSE). Some policies are modified
 | [`insert-pod-antiaffinity`](policies/best-practices/insert-pod-antiaffinity.yaml)                         | Adds a preferred node anti-affinity to named Deployments and StatefulSets without an affinity                              | Kyverno 1.19+ and admission processing that includes Deployments and StatefulSets                                                 |
 | [`spread-pods`](policies/best-practices/spread-pods.yaml)                                                 | Adds a hard node topology spread constraint to named Deployments and StatefulSets without one                              | Kyverno 1.19+ and admission processing that includes Deployments and StatefulSets                                                 |
 | [`validate-host-restrictions`](policies/security/validate-host-restrictions.yaml)                         | Denies hostPath, hostNetwork, hostPID, hostIPC and `hostUsers: true` in a namespace opted into user namespaces             | Kyverno 1.19+, admission processing that includes Pods, and the consumer's infrastructure namespaces patched in                   |
-| [`validate-pdb-drain-safe`](policies/best-practices/validate-pdb-drain-safe.yaml)                         | Audits PodDisruptionBudgets that set `minAvailable` instead of the drain-safe `maxUnavailable`                             | Kyverno 1.19+ and a consumer `PolicyException` for operator-owned PDBs                                                            |
+| [`validate-pdb-drain-safe`](policies/best-practices/validate-pdb-drain-safe.yaml)                         | Audits PodDisruptionBudgets that block node drains: any `minAvailable`, or a `maxUnavailable` of zero                      | Kyverno 1.19+ and a consumer `PolicyException` for operator-owned PDBs                                                            |
 | [`validate-pod-security`](policies/security/validate-pod-security.yaml)                                   | Denies pods and workload pod templates that override the Pod Security Standards restricted profile                         | Kyverno 1.19+, Pod and workload admission, and a `PolicyException` for infrastructure namespaces                                  |
 
 ## Image tag behavior
@@ -208,7 +208,8 @@ the same checks, messages, match scope and failure actions (`Deny` for the first
 PDB check). `validate-pod-security` is stricter than the platform's copy in two ways: it denies a
 capability added back after dropping `ALL` (the restricted profile allows only `NET_BIND_SERVICE`),
 and it also matches the `pods/ephemeralcontainers` subresource, through which a debug container is
-added to a running Pod.
+added to a running Pod. `validate-pdb-drain-safe` also flags a `maxUnavailable` of zero, which the
+platform's copy passed.
 
 What moved out is everything specific to one platform: its infrastructure namespaces, its reviewed
 controller roles and the operator-owned PDBs it accepts. The catalog copies exclude only what
