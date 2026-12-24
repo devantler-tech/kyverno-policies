@@ -52,8 +52,7 @@ jobs:
     name: MegaLinter
     permissions:
       contents: read
-    # v26.16.4
-    uses: devantler-tech/.github/.github/workflows/validate-megalinter.yaml@b7924213e81aca515c174172d51750a49472f1a2
+    uses: devantler-tech/.github/.github/workflows/validate-megalinter.yaml@b7924213e81aca515c174172d51750a49472f1a2 # v26.16.4
 
   retired-repo-links:
     permissions:
