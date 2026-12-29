@@ -10,3 +10,5 @@ SPELL_LYCHEE_ARGUMENTS: >-
 # catalog ships, so they skip those fixtures. Every other linter still checks them.
 REPOSITORY_CHECKOV_ARGUMENTS: [--skip-path, "(^|/)tests(/|$)"]
 REPOSITORY_TRIVY_ARGUMENTS: [--skip-dirs, tests]
+# Prettier refuses to read a symlink. These lead to the policies, which it checks where they are.
+YAML_PRETTIER_FILTER_REGEX_EXCLUDE: "(^|/)artifacthub/[^/]+/[^/]+\\.yaml$"

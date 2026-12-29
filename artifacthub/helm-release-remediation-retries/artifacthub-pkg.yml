@@ -1,0 +1,44 @@
+---
+version: 1.0.0
+name: helm-release-remediation-retries
+displayName: Flux HelmRelease Remediation Retries
+createdAt: "2026-12-29T00:00:00Z"
+description: >-
+  Lets labelled Flux HelmReleases retry a failed install or upgrade without a limit. Settings you
+  wrote yourself are never changed.
+category: integration-delivery
+license: Apache-2.0
+homeURL: https://github.com/devantler-tech/kyverno-policies
+keywords:
+  - kyverno
+  - policy
+  - flux
+  - gitops
+  - helm
+  - mutation
+links:
+  - name: Source
+    url: https://github.com/devantler-tech/kyverno-policies/tree/main/policies/flux
+  - name: support
+    url: https://github.com/devantler-tech/kyverno-policies/issues
+install: |
+  You need Kyverno 1.19 or later and Flux with the `HelmRelease` v2 API.
+
+  ```sh
+  kubectl apply -f \
+    https://raw.githubusercontent.com/devantler-tech/kyverno-policies/02260afbabe00f8dcb7731136daed87fd2b61f98/policies/flux/helm-release-remediation-retries-mutating-policy.yaml
+  ```
+
+  Then label each release that should get it, and apply the release again:
+
+  ```yaml
+  metadata:
+    labels:
+      helm.toolkit.fluxcd.io/remediation: enabled
+  ```
+
+  Releases without the label stay as they are. Kyverno must be allowed to see the namespace: its own
+  resource filters decide that first.
+annotations:
+  kyverno/version: "1.19"
+  kyverno/subject: HelmRelease

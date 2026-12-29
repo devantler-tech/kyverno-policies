@@ -4,6 +4,7 @@
   "words": [
     "antiaffinity",
     "apiextensions",
+    "artifacthub",
     "automount",
     "autoscalers",
     "cainjector",
@@ -37,6 +38,7 @@
     "nonroot",
     "nonstring",
     "pipefail",
+    "policyreports",
     "preconfigures",
     "replicasets",
     "replicationcontrollers",

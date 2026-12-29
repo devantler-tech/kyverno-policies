@@ -1,0 +1,35 @@
+---
+version: 1.0.0
+name: disallow-latest-tag
+displayName: Disallow Latest Tag
+createdAt: "2026-12-29T00:00:00Z"
+description: >-
+  Reports Pods whose images have no tag and no digest, or use the latest tag. It covers normal,
+  init and ephemeral containers. It reports and refuses nothing.
+category: security
+license: Apache-2.0
+homeURL: https://github.com/devantler-tech/kyverno-policies
+keywords:
+  - kyverno
+  - policy
+  - images
+  - supply-chain
+  - validation
+links:
+  - name: Source
+    url: https://github.com/devantler-tech/kyverno-policies/tree/main/policies/best-practices
+  - name: support
+    url: https://github.com/devantler-tech/kyverno-policies/issues
+install: |
+  You need Kyverno 1.19 or later.
+
+  ```sh
+  kubectl apply -f \
+    https://raw.githubusercontent.com/devantler-tech/kyverno-policies/02260afbabe00f8dcb7731136daed87fd2b61f98/policies/best-practices/disallow-latest-tag-validating-policy.yaml
+  ```
+
+  It starts in `Audit` mode and checks Pods only. Read the reports with `kubectl get policyreports -A`. When
+  they are clean, set `validationActions` to `[Deny]` to refuse new violations.
+annotations:
+  kyverno/version: "1.19"
+  kyverno/subject: Pod
