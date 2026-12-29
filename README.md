@@ -1,5 +1,7 @@
 # Kyverno policies
 
+[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/devantler-tech-kyverno-policies)](https://artifacthub.io/packages/search?repo=devantler-tech-kyverno-policies)
+
 Shared, tested Kyverno policies for the devantler-tech platform repositories. This repository is the
 single source for policy behavior that would otherwise drift between `platform` and `platform-template`.
 
