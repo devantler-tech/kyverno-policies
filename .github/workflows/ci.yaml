@@ -56,14 +56,14 @@ jobs:
     name: MegaLinter
     permissions:
       contents: read
-    uses: devantler-tech/.github/.github/workflows/validate-megalinter.yaml@a1cb0d83493c0f146879ef580c169a7868c61ff1 # v28.9.0
+    uses: devantler-tech/.github/.github/workflows/validate-megalinter.yaml@90a08a5071995dd8fc102c46c927fb9fd8e10141 # v28.16.1
     with:
       download-in-parallel: true
 
   retired-repo-links:
     permissions:
       contents: read
-    uses: devantler-tech/.github/.github/workflows/validate-retired-repo-links.yaml@48aa13607b8e543312569ddace43968cf0dd2715 # v26.24.0
+    uses: devantler-tech/.github/.github/workflows/validate-retired-repo-links.yaml@90a08a5071995dd8fc102c46c927fb9fd8e10141 # v28.16.1
 
   verify-policies:
     name: Verify policy catalog and workflow
