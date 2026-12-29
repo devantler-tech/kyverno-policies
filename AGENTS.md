@@ -19,6 +19,8 @@ Consumer wiring and rollout remain separate changes in those repositories.
 - `tests/<policy>/consumer/` and `tests/<policy>/consumer-parity-test.yaml` — an example consumer overlay and the
   consumer's own test cases, rendered and run by `scripts/test-policy-catalog.sh` (not by `kyverno test .`).
 - `kustomization.yaml` — root catalog; every published policy must be listed.
+- `artifacthub/<policy>/` — the policy's entry on Artifact Hub: `artifacthub-pkg.yml` and a symlink to the real file.
+  When the policy changes, raise `version` there and point its `install` address at a commit that has the change.
 - `scripts/test-policy-catalog.sh` — structural invariants `kyverno test` cannot express.
 
 ## Policy rules

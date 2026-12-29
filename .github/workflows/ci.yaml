@@ -47,6 +47,10 @@ env:
   KYVERNO_CLI_SHA256_ARM64: 9f7e537bdf39ff4f1819d978aec791a4dafa1cfd382f75f53baf422702452149
   KYVERNO_CLI_SHA256_X86_64: 2e31ed3df7fda3252a74c897eb6b7b581e634e0759796b43ce0d2472d7376275
 
+  # Artifact Hub's own linter checks the entries in artifacthub/. Bump the version and the digest together.
+  AH_CLI_VERSION: "1.26.0"
+  AH_CLI_SHA256_ARM64: e3f969a1ce790a4dc2d62b46b7478bcbf54e2cdcb44f85adc8ccc8af4e46d00b
+
 jobs:
   megalinter:
     name: MegaLinter
@@ -185,6 +189,23 @@ jobs:
 
       - name: Test policy structure
         run: bash scripts/test-policy-catalog.sh
+
+      - name: Check the Artifact Hub entries
+        # Fails on a broken link to a policy, a missing field and an empty folder.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+
+          asset="ah_${AH_CLI_VERSION}_macos_arm64.tar.gz"
+          workdir="$(mktemp -d)"
+          trap 'rm -rf "${workdir}"' EXIT
+
+          gh release download "v${AH_CLI_VERSION}" --repo artifacthub/hub --pattern "${asset}" --dir "${workdir}"
+          echo "${AH_CLI_SHA256_ARM64}  ${asset}" > "${workdir}/expected.sha256"
+          (cd "${workdir}" && shasum -a 256 -c expected.sha256)
+          tar -xzf "${workdir}/${asset}" -C "${workdir}" ah
+          "${workdir}/ah" lint --kind kyverno --path artifacthub
 
       - name: Validate scripts and workflow
         run: |

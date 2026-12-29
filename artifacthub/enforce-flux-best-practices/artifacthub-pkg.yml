@@ -1,0 +1,37 @@
+---
+version: 1.0.0
+name: enforce-flux-best-practices
+displayName: Enforce Flux Best Practices
+createdAt: "2026-12-29T00:00:00Z"
+description: >-
+  Reports Flux Kustomizations and HelmReleases that miss the settings which make them recover by
+  themselves: interval, timeout, retries and what to do after a failed install or upgrade. It
+  reports and refuses nothing.
+category: integration-delivery
+license: Apache-2.0
+homeURL: https://github.com/devantler-tech/kyverno-policies
+keywords:
+  - kyverno
+  - policy
+  - flux
+  - gitops
+  - helm
+  - validation
+links:
+  - name: Source
+    url: https://github.com/devantler-tech/kyverno-policies/tree/main/policies/flux
+  - name: support
+    url: https://github.com/devantler-tech/kyverno-policies/issues
+install: |
+  You need Kyverno 1.19 or later and Flux with the `Kustomization` v1 and `HelmRelease` v2 APIs.
+
+  ```sh
+  kubectl apply -f \
+    https://raw.githubusercontent.com/devantler-tech/kyverno-policies/02260afbabe00f8dcb7731136daed87fd2b61f98/policies/flux/enforce-flux-best-practices-validating-policy.yaml
+  ```
+
+  It starts in `Audit` mode. Read the reports with `kubectl get policyreports -A`. When they are clean, set
+  `validationActions` to `[Deny]` to refuse new violations.
+annotations:
+  kyverno/version: "1.19"
+  kyverno/subject: Kustomization, HelmRelease

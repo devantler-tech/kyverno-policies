@@ -20,7 +20,8 @@
           "**/policies/best-practices/spread-pods.yaml",
           "**/policies/flux/helm-release-enable-tests-mutating-policy.yaml",
           "**/policies/flux/helm-release-install-crds-mutating-policy.yaml",
-          "**/policies/flux/helm-release-remediation-retries-mutating-policy.yaml"
+          "**/policies/flux/helm-release-remediation-retries-mutating-policy.yaml",
+          "**/artifacthub/helm-release-*/helm-release-*.yaml"
         ],
         "description": "Kyverno MutatingPolicy v1 resource schema",
         "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/mutatingpolicy_v1.json"
@@ -33,7 +34,9 @@
           "**/policies/flux/enforce-flux-best-practices-validating-policy.yaml",
           "**/policies/security/audit-privileged-rbac.yaml",
           "**/policies/security/validate-host-restrictions.yaml",
-          "**/policies/security/validate-pod-security.yaml"
+          "**/policies/security/validate-pod-security.yaml",
+          "**/artifacthub/disallow-latest-tag/disallow-latest-tag.yaml",
+          "**/artifacthub/enforce-flux-best-practices/enforce-flux-best-practices.yaml"
         ],
         "description": "Kyverno ValidatingPolicy v1 resource schema",
         "location": "https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345/policies.kyverno.io/validatingpolicy_v1.json"
