@@ -78,7 +78,7 @@ CI exercises a clean scan, a disposable README defect, and missing configuration
 
 ## Maintenance
 
-GitHub Issues are the roadmap and work queue. Resolve the oldest actionable issue first, ship changes as
+GitHub Issues are the roadmap. Ship changes as
 draft PRs with Conventional-Commit titles and the Daily AI disclosure, and self-promote a draft only on
 genuine readiness — programmatically tested, a green review at the current head satisfying the shared
 green-review gate (CodeRabbit or Codex; the documented agent self-review fallback applies only when both
