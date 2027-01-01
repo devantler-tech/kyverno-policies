@@ -9,6 +9,23 @@ Policies are catalogued through the root [`kustomization.yaml`](kustomization.ya
 does not deploy it anywhere: each consumer adopts a catalog revision explicitly in a separate, validated
 change.
 
+## Try or adopt a policy
+
+```mermaid
+flowchart TD
+    P["Pin one policy"]
+    P --> O["Try offline"]
+    P --> A["Adopt"]
+    O --> C["Check a manifest"]
+    A --> R["Add to your repo"]
+    R --> V["Validate"]
+    V --> D["Review and deploy"]
+```
+
+- [Try offline](#check-your-manifests-without-a-cluster) with `kyverno apply` and your manifest.
+- [Adopt a policy](#add-it-to-a-cluster) by referencing the pinned file in your repository's
+  `kustomization.yaml`. The cluster changes when you deploy that repository's validated overlay.
+
 ## Try a local render
 
 You need Git and [kubectl](https://kubernetes.io/docs/tasks/tools/) with built-in Kustomize.
@@ -28,8 +45,10 @@ to a cluster. Consumers pin an immutable revision and choose policies in their o
 
 You do not need the whole catalog. Pin a commit, so that a later change here cannot surprise you.
 
-**Check your manifests without a cluster.** You need the
-[Kyverno CLI](https://kyverno.io/docs/subprojects/kyverno-cli/) and a file with a Pod, here `pod.yaml`:
+### Check your manifests without a cluster
+
+You need the [Kyverno CLI](https://kyverno.io/docs/subprojects/kyverno-cli/) and a file with a Pod,
+here `pod.yaml`:
 
 ```sh
 rev=6dadc4824a80322f29bdef4d0e405181d8ee7d87
@@ -44,7 +63,9 @@ This policy checks Pods only. A Deployment is not checked: the result is `pass: 
 code 0, which does not mean that its images are fine. Look at the counts, not only the exit code. In a
 cluster, Kyverno checks the Pods that a Deployment creates.
 
-**Add it to a cluster.** The cluster needs Kyverno 1.19 or later. Reference the pinned file from your own
+### Add it to a cluster
+
+The cluster needs Kyverno 1.19 or later. Reference the pinned file from your own
 `kustomization.yaml`:
 
 ```yaml
